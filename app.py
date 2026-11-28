@@ -69,7 +69,7 @@ with left:
 
 with right:
     with st.container(border=True):
-        st.html("<h3 style='color:#eab676'>Screen</h3>")
+        st.html("<h3 style='color:#5dcaa5'>Screen</h3>")
         inches = st.number_input("Screen size (inches)", 10.0, 19.0, 15.6)
         resolutions = ["1366x768", "1440x900", "1600x900", "1920x1080", "1920x1200",
                        "2160x1440", "2256x1504", "2304x1440", "2400x1600", "2560x1440",
