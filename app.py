@@ -54,14 +54,14 @@ def pick(label, key, default):
     return st.selectbox(label, options[key], index=options[key].index(default))
 
 
-st.title("💻 Used Laptop Price Estimator")
+st.html("<h1>💻 Used Laptop <span style='color:#7aa2ff'>Price Estimator</span></h1>")
 st.write("Enter the laptop's specs to get an estimated price.")
 
 left, right = st.columns(2)
 
 with left:
     with st.container(border=True):
-        st.subheader("Basics")
+        st.html("<h3 style='color:#7aa2ff'>Basics</h3>")
         company = pick("Company", "Company", "Dell")
         type_name = pick("Type", "TypeName", "Notebook")
         op_sys = pick("Operating system", "OpSys", "Windows 10")
@@ -69,7 +69,7 @@ with left:
 
 with right:
     with st.container(border=True):
-        st.subheader("Screen")
+        st.html("<h3 style='color:#eab676'>Screen</h3>")
         inches = st.number_input("Screen size (inches)", 10.0, 19.0, 15.6)
         resolutions = ["1366x768", "1440x900", "1600x900", "1920x1080", "1920x1200",
                        "2160x1440", "2256x1504", "2304x1440", "2400x1600", "2560x1440",
@@ -79,7 +79,7 @@ with right:
         ips = st.checkbox("IPS display")
 
 with st.container(border=True):
-    st.subheader("Performance")
+    st.html("<h3 style='color:#d4537e'>Performance</h3>")
     col1, col2 = st.columns(2)
     with col1:
         cpu_brand = pick("CPU brand", "Cpu_Brand", "Intel")
