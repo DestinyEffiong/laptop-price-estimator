@@ -4,6 +4,44 @@ import joblib
 
 st.set_page_config(page_title="Used Laptop Price Estimator", page_icon="💻")
 
+# portfolio fonts, colours and thin scrollbar
+st.html("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+.stApp h1, .stApp h2, .stApp h3, .stApp p, .stApp label, .stApp input, .stApp button {
+    font-family: 'Inter', sans-serif;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background: #101010;
+}
+
+[data-testid="stCaptionContainer"] p {
+    font-family: 'JetBrains Mono', monospace;
+    color: #a8a8b0;
+}
+
+[data-testid="stMetricValue"] {
+    font-family: 'JetBrains Mono', monospace;
+    color: #5dcaa5;
+}
+
+.stApp button[kind="primary"] p {
+    color: #0a0a0a;
+    font-weight: 600;
+}
+
+* {
+    scrollbar-width: auto !important;
+    scrollbar-color: auto !important;
+}
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb { background: #2a2a2a; }
+</style>
+""")
+
 # load the saved model and its details
 data = joblib.load("laptop_model.pkl")
 model = data["model"]
