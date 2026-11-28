@@ -2,44 +2,66 @@ import streamlit as st
 import pandas as pd
 import joblib
 
+st.set_page_config(page_title="Used Laptop Price Estimator", page_icon="💻")
+
 # load the saved model and its details
 data = joblib.load("laptop_model.pkl")
 model = data["model"]
 columns = data["columns"]
 options = data["options"]
 
-st.title("Used Laptop Price Estimator")
+
+# dropdown that starts on a sensible value
+def pick(label, key, default):
+    return st.selectbox(label, options[key], index=options[key].index(default))
+
+
+st.title("💻 Used Laptop Price Estimator")
 st.write("Enter the laptop's specs to get an estimated price.")
+st.caption("Estimates are based on general laptop price data and may not reflect used laptop prices.")
 
-# dropdowns
-company = st.selectbox("Company", options["Company"])
-type_name = st.selectbox("Type", options["TypeName"])
-op_sys = st.selectbox("Operating system", options["OpSys"])
-cpu_brand = st.selectbox("CPU brand", options["Cpu_Brand"])
-cpu_family = st.selectbox("CPU family", options["Cpu_Family"])
-gpu_brand = st.selectbox("GPU brand", options["Gpu_Brand"])
-gpu_series = st.selectbox("GPU series", options["Gpu_Series"])
-storage_type = st.selectbox("Storage type", options["Storage_Type"])
+left, right = st.columns(2)
 
-# number inputs
-ram = st.number_input("RAM (GB)", 2, 64, 8)
-storage = st.number_input("Storage (GB)", 8, 2000, 256)
-inches = st.number_input("Screen size (inches)", 10.0, 19.0, 15.6)
-weight = st.number_input("Weight (kg)", 0.5, 5.0, 2.0)
-ghz = st.number_input("CPU speed (GHz)", 0.9, 4.0, 2.5)
-width = st.number_input("Resolution width", 1366, 3840, 1920)
-height = st.number_input("Resolution height", 768, 2160, 1080)
+with left:
+    with st.container(border=True):
+        st.subheader("Basics")
+        company = pick("Company", "Company", "Dell")
+        type_name = pick("Type", "TypeName", "Notebook")
+        op_sys = pick("Operating system", "OpSys", "Windows 10")
+        weight = st.number_input("Weight (kg)", 0.5, 5.0, 2.0)
 
-# tick boxes
-touch = st.checkbox("Touchscreen")
-ips = st.checkbox("IPS display")
+with right:
+    with st.container(border=True):
+        st.subheader("Screen")
+        inches = st.number_input("Screen size (inches)", 10.0, 19.0, 15.6)
+        resolutions = ["1366x768", "1440x900", "1600x900", "1920x1080", "1920x1200",
+                       "2160x1440", "2256x1504", "2304x1440", "2400x1600", "2560x1440",
+                       "2560x1600", "2736x1824", "2880x1800", "3200x1800", "3840x2160"]
+        resolution = st.selectbox("Resolution", resolutions, index=3)
+        touch = st.checkbox("Touchscreen")
+        ips = st.checkbox("IPS display")
 
-if st.button("Estimate price"):
+with st.container(border=True):
+    st.subheader("Performance")
+    col1, col2 = st.columns(2)
+    with col1:
+        cpu_brand = pick("CPU brand", "Cpu_Brand", "Intel")
+        cpu_family = pick("CPU family", "Cpu_Family", "Core i5")
+        ghz = st.number_input("CPU speed (GHz)", 0.9, 4.0, 2.5)
+        ram = st.number_input("RAM (GB)", 2, 64, 8)
+    with col2:
+        gpu_brand = pick("GPU brand", "Gpu_Brand", "Intel")
+        gpu_series = pick("GPU series", "Gpu_Series", "HD Graphics")
+        storage_type = pick("Storage type", "Storage_Type", "SSD")
+        storage = st.number_input("Storage (GB)", 8, 2000, 256)
+
+if st.button("Estimate price", type="primary", width="stretch"):
     # start with one row of zeros, in the same column order as training
     row = pd.DataFrame(0.0, index=[0], columns=columns)
 
+    res_width, res_height = resolution.split("x")
     numbers = {"Ram": ram, "Storage_GB": storage, "Inches": inches, "Weight": weight,
-               "Cpu_GHz": ghz, "Res_Width": width, "Res_Height": height,
+               "Cpu_GHz": ghz, "Res_Width": int(res_width), "Res_Height": int(res_height),
                "Touchscreen": int(touch), "IPS": int(ips)}
     for name, value in numbers.items():
         row[name] = value
@@ -55,4 +77,8 @@ if st.button("Estimate price"):
             row[column] = 1
 
     price = model.predict(row)[0]
-    st.success(f"Estimated price: €{price:,.0f}")
+
+    # result card
+    with st.container(border=True):
+        st.metric("Estimated price", f"€{price:,.0f}")
+        st.caption(f"{company} · {ram}GB RAM · {storage}GB {storage_type}")
