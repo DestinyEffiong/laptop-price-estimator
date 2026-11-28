@@ -15,7 +15,6 @@ Kaggle "Laptop Price" by Muhammet Varli (1303 laptops).
 Random Forest was chosen for its lowest cross-validation MAE (181.9).
 
 ## Limitations
-- The data has general laptop prices, not strictly used laptop prices.
 - Only the first drive is counted for laptops with two drives.
 - Errors are larger on average for expensive laptops.
 
