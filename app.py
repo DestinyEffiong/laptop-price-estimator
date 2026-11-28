@@ -56,7 +56,6 @@ def pick(label, key, default):
 
 st.title("💻 Used Laptop Price Estimator")
 st.write("Enter the laptop's specs to get an estimated price.")
-st.caption("Estimates are based on general laptop price data and may not reflect used laptop prices.")
 
 left, right = st.columns(2)
 
